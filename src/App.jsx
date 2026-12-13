@@ -1013,13 +1013,21 @@ export default function App() {
                   <select
                     value={currentGoal}
                     onChange={(e) => setCurrentGoal(e.target.value)}
-                    className="px-3 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-100 border border-white/15 outline-none"
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium shadow-sm outline-none transition-colors ${
+                      stillMode
+                        ? "bg-[#191624]/90 text-[#f3efe8] border border-white/15 focus:border-white/35"
+                        : "bg-[#f6efe4]/95 text-[#3b2314] border border-[#c86d3b]/40 focus:border-[#c86d3b]"
+                    }`}
                   >
                     {goals.map((goal) => (
                       <option
                         key={goal}
                         value={goal}
-                        className="bg-slate-900 text-slate-100"
+                        className={
+                          stillMode
+                            ? "bg-[#191624] text-[#f3efe8]"
+                            : "bg-[#f6efe4] text-[#3b2314]"
+                        }
                       >
                         {goal}
                       </option>
