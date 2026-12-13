@@ -1005,43 +1005,39 @@ export default function App() {
                 />
               </svg>
               <div className="absolute inset-0 z-20 flex flex-col items-center justify-center">
-                {!stillMode && (
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-60">{mode}</span>
-                )}
-                <div className="font-editorial text-4xl sm:text-5xl font-bold tabular-nums my-0.5">{formattedTime}</div>
                 {!stillMode && (() => {
-                    const activeScene = SCENES[sceneKey];
-                    const isDarkScene =
-                      activeScene?.isDark ||
-                      ["night", "dusk", "still"].includes(sceneKey);
+                  const activeScene = SCENES[sceneKey];
+                  const isDarkScene =
+                    activeScene?.isDark ||
+                    ["night", "dusk", "still", "varsha", "monsoon", "rain"].includes(sceneKey);
 
-                    return (
-                      <select
-                        value={currentGoal}
-                        onChange={(e) => setCurrentGoal(e.target.value)}
-                        className={`appearance-none w-fit max-w-[130px] px-2.5 py-[2px] leading-tight rounded-full text-[10px] font-medium backdrop-blur-sm outline-none cursor-pointer transition-colors ${
-                          isDarkScene
-                            ? "bg-white/10 text-[#f3efe8] hover:bg-white/15"
-                            : "bg-[#f6efe4]/85 text-[#3b2314] hover:bg-[#f6efe4]"
-                        }`}
-                      >
-                        {goals.map((goal) => (
-                          <option
-                            key={goal}
-                            value={goal}
-                            className={
-                              isDarkScene
-                                ? "bg-[#191624] text-[#f3efe8]"
-                                : "bg-[#f6efe4] text-[#3b2314]"
-                            }
-                          >
-                            {goal}
-                          </option>
-                        ))}
-                      </select>
-                    );
-                  })()}
-        
+                  return (
+                    <select
+                      value={currentGoal}
+                      onChange={(e) => setCurrentGoal(e.target.value)}
+                      className={`appearance-none w-fit max-w-[130px] px-2.5 py-[2px] leading-tight rounded-full text-[10px] font-medium backdrop-blur-sm outline-none cursor-pointer transition-colors ${
+                        isDarkScene
+                          ? "bg-white/10 text-[#f3efe8] hover:bg-white/15"
+                          : "bg-[#f6efe4]/85 text-[#3b2314] hover:bg-[#f6efe4]"
+                      }`}
+                    >
+                      {goals.map((goal) => (
+                        <option
+                          key={goal}
+                          value={goal}
+                          className={
+                            isDarkScene
+                              ? "bg-[#191624] text-[#f3efe8]"
+                              : "bg-[#f6efe4] text-[#3b2314]"
+                          }
+                        >
+                          {goal}
+                        </option>
+                      ))}
+                    </select>
+                  );
+                })()}
+                
               </div>
             </div>
 
