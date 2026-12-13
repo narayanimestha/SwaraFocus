@@ -1011,17 +1011,19 @@ export default function App() {
                 <div className="font-editorial text-4xl sm:text-5xl font-bold tabular-nums my-0.5">{formattedTime}</div>
                 {!stillMode && (
                   <select
-                    value={currentGoal}
-                    onChange={(e) => setCurrentGoal(e.target.value)}
-                    className={`mt-1 px-2.5 py-1 rounded-full text-xs font-medium border max-w-[155px] truncate focus:outline-none ${scene.card}`}
+                    value={selectedGoal}
+                    onChange={(e) => setSelectedGoal(e.target.value)}
+                    className="px-3 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-100 border border-white/15 outline-none"
                   >
-                    {goals.length === 0 ? (
-                      <option value="General Focus" className="text-stone-900">General Focus</option>
-                    ) : (
-                      goals.map((g) => (
-                        <option key={g} value={g} className="text-stone-900">{g}</option>
-                      ))
-                    )}
+                    {goals.map((goal) => (
+                      <option
+                        key={goal}
+                        value={goal}
+                        className="bg-slate-900 text-slate-100"
+                      >
+                        {goal}
+                      </option>
+                    ))}
                   </select>
                 )}
               </div>
