@@ -1013,10 +1013,15 @@ export default function App() {
                   <select
                     value={currentGoal}
                     onChange={(e) => setCurrentGoal(e.target.value)}
-                    className={`px-2.5 py-1 rounded-full text-xs font-medium shadow-sm outline-none transition-colors ${
-                      stillMode
-                        ? "bg-[#191624]/90 text-[#f3efe8] border border-white/15 focus:border-white/35"
-                        : "bg-[#f6efe4]/95 text-[#3b2314] border border-[#c86d3b]/40 focus:border-[#c86d3b]"
+                    style={
+                      SCENES[sceneKey]?.accent
+                        ? { borderColor: SCENES[sceneKey].accent }
+                        : undefined
+                    }
+                    className={`w-fit max-w-[150px] px-2 py-0.5 rounded-full text-[11px] font-medium outline-none cursor-pointer transition-colors border ${
+                      sceneKey === "night" || sceneKey === "dusk"
+                        ? "bg-[#232036]/85 text-[#f3efe8]"
+                        : "bg-[#f6efe4]/90 text-[#3b2314]"
                     }`}
                   >
                     {goals.map((goal) => (
@@ -1024,7 +1029,7 @@ export default function App() {
                         key={goal}
                         value={goal}
                         className={
-                          stillMode
+                          sceneKey === "night" || sceneKey === "dusk"
                             ? "bg-[#191624] text-[#f3efe8]"
                             : "bg-[#f6efe4] text-[#3b2314]"
                         }
@@ -1034,6 +1039,7 @@ export default function App() {
                     ))}
                   </select>
                 )}
+        
               </div>
             </div>
 
