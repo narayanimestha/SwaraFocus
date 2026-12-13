@@ -1011,8 +1011,8 @@ export default function App() {
                 <div className="font-editorial text-4xl sm:text-5xl font-bold tabular-nums my-0.5">{formattedTime}</div>
                 {!stillMode && (
                   <select
-                    value={selectedGoal}
-                    onChange={(e) => setSelectedGoal(e.target.value)}
+                    value={currentGoal}
+                    onChange={(e) => setCurrentGoal(e.target.value)}
                     className="px-3 py-2 rounded-xl text-sm font-medium bg-slate-900 text-slate-100 border border-white/15 outline-none"
                   >
                     {goals.map((goal) => (
