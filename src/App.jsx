@@ -628,6 +628,7 @@ export default function App() {
       if (audioRef.current.loopId) clearInterval(audioRef.current.loopId);
     };
   }, []);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const codeFromUrl = params
@@ -982,16 +983,25 @@ export default function App() {
               </div>
             )}
 
-            {/* Timer Ring */}
-            <div className="relative flex items-center justify-center my-1">
+            {/* Focus Timer Ring & Goal Pill */}
+            <div className="relative flex items-center justify-center my-3">
               {isRunning && !stillMode && (
                 <div
                   className="absolute w-48 h-48 rounded-full blur-xl anim-aura pointer-events-none"
                   style={{ backgroundColor: scene.accent }}
                 />
               )}
-              <svg className="w-48 h-48 -rotate-90 relative z-10" viewBox="0 0 220 220">
-                <circle cx="110" cy="110" r="96" stroke="currentColor" strokeOpacity="0.12" strokeWidth="6" fill="transparent" />
+
+              <svg className="w-48 h-48 -rotate-90 pointer-events-none" viewBox="0 0 220 220">
+                <circle
+                  cx="110"
+                  cy="110"
+                  r="96"
+                  stroke="currentColor"
+                  strokeOpacity="0.12"
+                  strokeWidth="6"
+                  fill="transparent"
+                />
                 <circle
                   cx="110"
                   cy="110"
@@ -1004,18 +1014,20 @@ export default function App() {
                   strokeDashoffset={ringOffset}
                 />
               </svg>
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center">
+
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 pointer-events-none">
+                <div className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight tabular-nums leading-none">
+                  {formattedTime}
+                </div>
+
                 {!stillMode && (() => {
-                  const activeScene = SCENES[sceneKey];
-                  const isDarkScene =
-                    activeScene?.isDark ||
-                    ["night", "dusk", "still", "varsha", "monsoon", "rain"].includes(sceneKey);
+                  const isDarkScene = stillMode || ["monsoon", "dusk", "night"].includes(sceneKey);
 
                   return (
                     <select
                       value={currentGoal}
                       onChange={(e) => setCurrentGoal(e.target.value)}
-                      className={`appearance-none w-fit max-w-[130px] px-2.5 py-[2px] leading-tight rounded-full text-[10px] font-medium backdrop-blur-sm outline-none cursor-pointer transition-colors ${
+                      className={`pointer-events-auto appearance-none w-fit max-w-[130px] px-2.5 py-[2px] leading-tight rounded-full text-[10px] font-medium backdrop-blur-sm outline-none cursor-pointer transition-colors ${
                         isDarkScene
                           ? "bg-white/10 text-[#f3efe8] hover:bg-white/15"
                           : "bg-[#f6efe4]/85 text-[#3b2314] hover:bg-[#f6efe4]"
@@ -1037,7 +1049,6 @@ export default function App() {
                     </select>
                   );
                 })()}
-                
               </div>
             </div>
 
@@ -1212,6 +1223,7 @@ export default function App() {
                 </div>
               )}
             </div>
+
             {/* Today's Sadhana */}
             <div className={`p-4 rounded-2xl border ${scene.card} space-y-3`}>
               <div className="flex items-center justify-between gap-2 text-xs font-semibold">
