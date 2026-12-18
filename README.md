@@ -1,16 +1,27 @@
-# React + Vite
+# SwaraFocus
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**A zero-friction, Indian classical–inspired focus timer and study room web app built by Narayani Mestha.**
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [https://swara-focus.vercel.app](https://swara-focus.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Why SwaraFocus
 
-## React Compiler
+Most focus apps lose people in the first two minutes—either behind a login wall or under a noisy interface. **SwaraFocus** prioritizes instant entry so anyone can pick a scene, set a timer, and start a session without signing up first.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key Features
 
-## Expanding the Oxlint configuration
+* **Time-of-Day Scenes & Contrast:** Switch across *Pratah • Dawn*, *Varsha • Monsoon*, *Sandhya • Dusk*, *Ratri • Midnight*, and *Basant • Blossom* with scene-aware ring styling.
+* **Still Mode:** Drop into a calm, low-glare dark view with animations paused when you want zero visual movement.
+* **Flexible Timer Presets:** Includes **Pomodoro (25m)**, **Sadhana (50m)**, **Chai (10m)**, and custom durations, paired with inline goal labels.
+* **Raga & Ambience Soundscapes:** Layer Indian classical ragas (*Bhupali*, *Yaman*, *Bhimpalasi*, *Darbari*) with rain and breeze controls.
+* **Sabha Study Rooms:** Join a 6-digit room for shared study momentum.
+* **Multi-Page Guide:** Large-font, scrollable walkthrough with visual cards inside the app.
+* **Privacy-First Sync:** Optional Firebase Auth/Firestore sync alongside guest access, plus `@vercel/analytics/react` for traffic visibility.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+* **Frontend:** React (Vite), JavaScript, CSS
+* **Backend / Auth / DB:** Firebase (Auth & Firestore)
+* **Analytics:** `@vercel/analytics/react`
+* **Deployment:** Vercel (`swarafocus-react/` subdirectory)
+
